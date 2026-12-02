@@ -1,6 +1,7 @@
 # Diagnostic answer (from memory, before coding):
 # If im not mistake it would be o(n) to check in a list since you iterate throw it but to check if something is in a dictionary with a key it would be o(1)
 # but with a list you would have to loop through it with two nest loops to compare
+# A dictionary uses the key runs it through a hash function which retrieves it position a list does not have a key making it go through reach individual element
 
 def is_anagram(s, t):
     count_s = {}
