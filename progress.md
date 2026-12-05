@@ -6,3 +6,4 @@
 | 2026-11-13 | day02 | Notes API (REST) | INCOMPLETE | Started, not finished or pushed. |
 | 2026-12-01 | day03 | Valid anagram (dict counts) | PASS | Compared two character-count dicts after a length check; unsure about dict vs list lookup cost and how to state time/space complexity. |
 | 2026-12-03 | day04 | First LLM API call (raw fetch) | PASS | Wrote ask.js with step-by-step hints and explanations; struggled with reading the nested response and printing errors; Claude edited README wording; Day 02 gate not rerun. |
+| 2026-12-04 | day05 | Delete a note (DELETE /notes/:id) | PASS | Added the DELETE route with findIndex and splice plus a counter for unique ids, with help; test_delete.js and the Day 02 test_server.js both passed on fresh servers; unsure about 0 being falsy and the success/missing status codes; README diagnostic correction written by Claude. |
