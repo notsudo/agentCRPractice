@@ -17,6 +17,17 @@ Corrected:
 
 req vs res: req is what comes in from the client, and res is what the server sends pack
 
+## Day 05 diagnostic: delete (answered from memory)
+Your server assigns `id: notes.length + 1`. If notes can be deleted, what can go wrong? What status code should a successful delete return, and what about deleting an id that does not exist?
+
+My answer:
+Since you could delete notes, the id will be inaccurate after other runs since nothing is keeping track of the correct index. I think a successful status code is like 210 or something. Probably 405 for a missing id that dne.
+
+Corrected (after the build, written by Claude):
+- `notes.length + 1` can repeat an id. With notes 1 and 2, deleting 1 leaves a length of 1, so the next note also gets id 2. A counter that only goes up fixes it.
+- A successful delete returns 204 with no body.
+- Deleting an id that does not exist returns 404.
+
 ## Problem
 Build a tiny in-memory REST API for a "notes" resource in `server.js`, from scratch:
 1. `GET /notes` returns a JSON array of notes.
@@ -55,6 +66,9 @@ curl -i localhost:3000/notes/999
 
 # empty body: 400
 curl -i -X POST localhost:3000/notes
+
+# delete note 1: 204, or 404 if it does not exist
+curl -i -X DELETE localhost:3000/notes/1
 ```
 
 ## Time box

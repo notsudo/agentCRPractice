@@ -8,6 +8,8 @@ app.use(express.json());
 
 // TODO: decide where notes are stored (in memory) and how ids are assigned.
 const notes = []
+let nextId = 1;
+
 /**
  * GET /notes
  * Respond with a JSON array of all notes ([] on a fresh start).
@@ -29,8 +31,9 @@ app.post("/notes", (req, res) => {
     return res.status(400).json({error: "Missing or empty text"})
   }
 
-  const note = {id: notes.length + 1, text: text}
+  const note = {id: nextId, text: text}
   notes.push(note)
+  nextId++
   res.status(201).json(note)
 });
 
@@ -47,6 +50,19 @@ app.get("/notes/:id", (req, res) => {
   }
   return res.json(note)
 });
+
+app.delete("/notes/:id", (req,res) => {
+  const id = Number(req.params.id);
+  const note = notes.findIndex((n) => n.id === id )
+
+  if (note === -1 ) {
+    return res.status(404).json({error: "No matching id"})
+  }
+
+  notes.splice(note,1)
+  return res.status(204).end()
+
+})
 
 app.listen(PORT, () => {
   console.log(`Notes API listening on port ${PORT}`);
