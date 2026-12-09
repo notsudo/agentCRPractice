@@ -69,6 +69,9 @@ curl -i -X POST localhost:3000/notes
 
 # delete note 1: 204, or 404 if it does not exist
 curl -i -X DELETE localhost:3000/notes/1
+
+# update note 1: 200, 400 if text is bad, 404 if it does not exist
+curl -i -X PUT localhost:3000/notes/1 -H "Content-Type: application/json" -d '{"text":"updated"}'
 ```
 
 ## Time box

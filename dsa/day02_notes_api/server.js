@@ -51,6 +51,23 @@ app.get("/notes/:id", (req, res) => {
   return res.json(note)
 });
 
+app.put('/notes/:id', (req,res) => {
+  const id = Number(req.params.id);
+  const note = notes.findIndex((n) => n.id === id)
+  const text = req.body?.text
+
+  if (!text || typeof text !== "string") {
+    return res.status(400).json({error: "Missing or empty text"})
+  }
+
+  if (note === -1) {
+    return res.status(404).json({error: "No matching id"})
+  }
+
+  notes[note].text = text
+  return res.status(200).json(notes[note])
+})
+
 app.delete("/notes/:id", (req,res) => {
   const id = Number(req.params.id);
   const note = notes.findIndex((n) => n.id === id )
