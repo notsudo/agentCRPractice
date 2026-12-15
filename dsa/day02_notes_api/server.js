@@ -1,7 +1,7 @@
 const express = require("express");
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // TODO: set up whatever Express needs so it can read a JSON request body.
 app.use(express.json());
